@@ -1,0 +1,55 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold fs-4 text-danger d-flex align-items-center" href="/listings">
+      <i class="fa-regular fa-compass me-2"></i>Wanderlust
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+
+      <!-- Left Links -->
+      <ul class="navbar-nav align-items-lg-center gap-lg-3">
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-semibold" href="/listings">Explore</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-semibold" href="/listings/new">Add Listing</a>
+        </li>
+      </ul>
+
+      <!-- Center Search -->
+      <form class="d-flex mx-auto" action="/listings/search" method="GET" style="max-width: 450px; width: 100%;">
+        <input class="form-control rounded-pill border border-secondary px-3" type="search" name="q" placeholder="Search destinations, homes, experiences..." aria-label="Search">
+        <button class="btn btn-danger rounded-pill px-4 ms-2" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <!-- Right Auth/User -->
+      <ul class="navbar-nav align-items-lg-center gap-lg-3">
+        <% if (!currUser) { %>
+          <li class="nav-item">
+            <a class="btn btn-outline-danger rounded-pill px-4" href="/signup">Sign Up</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-danger rounded-pill px-4" href="/login">Login</a>
+          </li>
+        <% } else { %>
+          <li class="nav-item d-flex align-items-center">
+            <span class="text-dark fw-semibold me-2">👋 <%= currUser.username %></span>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-danger rounded-pill px-4" href="/logout">Logout</a>
+          </li>
+        <% } %>
+      </ul>
+
+    </div>
+  </div>
+</nav>

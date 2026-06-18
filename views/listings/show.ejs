@@ -1,0 +1,169 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="container mt-5">
+  <div class="card shadow-sm border-0 mx-auto" style="max-width: 600px">
+      <h3 class="card-title fw-bold mb-3"><%= listing.title %></h3>
+
+    <!-- Listing Image -->
+    <img
+      src="<%= listing.image.url %>"
+      class="card-img-top"
+      alt="<%= listing.title %>"
+      style="
+        height: 300px;
+        object-fit: cover;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+      "
+    />
+
+    <div class="card-body">
+<i>Owner: <%= listing.owner?.username || "Unknown User" %></i>
+      <p class="card-text mb-2">
+        <strong>Description:</strong> <%= listing.description %>
+      </p>
+      <p class="card-text mb-2">
+        <strong>Price:</strong> &#8377; <%=
+        listing.price.toLocaleString("en-IN") %>
+      </p>
+      <p class="card-text mb-2">
+        <strong>Location:</strong> <%= listing.location %>, <%= listing.country
+        %>
+      </p>
+
+     
+      <div class="d-flex justify-content-between mt-4" >
+        <!-- Edit Button -->
+        <a
+          href="/listings/<%= listing._id %>/edit"
+          class="btn btn-outline-primary"
+        >
+          Edit Listing
+        </a>
+
+        <!-- Delete Button -->
+        <form
+          method="POST"
+          action="/listings/<%= listing._id %>?_method=DELETE"
+        >
+          <button type="submit" class="btn btn-outline-danger">
+            Delete Listing
+          </button>
+        </form>
+      </div>
+   
+    </div>
+
+    <hr class="my-4" />
+
+    <h5 class="mb-3">Leave a Review</h5>
+
+    <form action="/listings/<%= listing._id %>/reviews" method="POST">
+      <!-- Rating -->
+      <div class="mb-3">
+        <label for="rating" class="form-label">Rating</label>
+        <select name="review[rating]" class="form-select" required>
+          <option value="">Select Rating</option>
+          <option value="1"> ⭐</option>
+          <option value="2"> ⭐⭐</option>
+          <option value="3"> ⭐⭐⭐</option>
+          <option value="4"> ⭐⭐⭐⭐</option>
+          <option value="5"> ⭐⭐⭐⭐⭐</option>
+        </select>
+      </div>
+
+      <!-- Comment -->
+      <div class="mb-3">
+        <label for="comment" class="form-label">Comment</label>
+        <textarea
+          name="review[comment]"
+          class="form-control"
+          rows="3"
+          placeholder="Write your comment here..."
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-success">Submit Review</button>
+    </form>
+    <hr>
+
+ <div class="container mt-5">
+  <h4 class="fw-bold mb-4 text-center text-danger">All Reviews</h4>
+
+  <% if (listing.reviews.length === 0) { %>
+    <div class="alert alert-secondary text-center">
+      No reviews yet.
+    </div>
+  <% } %>
+
+  <div class="row justify-content-center">
+    <% for (review of listing.reviews) { %>
+      <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body">
+
+            <!-- Username -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="mb-0 fw-bold text-primary">
+                👤 <%= review.username || "Anonymous" %>
+              </h6>
+
+              <!-- Rating -->
+              <div class="text-warning">
+                <% for(let i = 0; i < review.rating; i++) { %>
+                  ⭐
+                <% } %>
+              </div>
+            </div>
+
+            <hr>
+
+            <!-- Comment -->
+            <p class="card-text">
+              <%= review.comment %>
+            </p>
+
+            <form 
+  method="POST" 
+  action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+  class="d-inline"
+>
+  <button class="btn btn-sm btn-outline-danger">
+    Delete
+  </button>
+</form>
+
+
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+
+
+  </div>
+</div>
+
+<!-- Optional Custom CSS -->
+<style>
+  .card-title {
+    color: #dc3545;
+  }
+
+  .btn-outline-primary:hover {
+    background-color: #0d6efd;
+    color: #fff;
+  }
+
+  .btn-outline-danger:hover {
+    background-color: #dc3545;
+    color: #fff;
+  }
+   .card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s ease;
+  }
+</style>

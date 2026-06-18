@@ -1,0 +1,64 @@
+/* navbar */
+.navbar {
+  padding: 15px 0;
+}
+
+.nav-custom {
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-custom:hover {
+  color: #dc3545 !important;
+}
+
+.nav-custom::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background-color: #dc3545;
+  transition: 0.3s ease;
+}
+
+.nav-custom:hover::after {
+  width: 100%;
+}
+
+/* footer */
+footer a:hover {
+  color: #dc3545;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+footer i {
+  transition: transform 0.3s ease;
+}
+
+footer i:hover {
+  transform: scale(1.2);
+  color: #dc3545;
+}
+
+/* cards */
+.listing-card {
+  border-radius: 15px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.listing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.listing-img {
+  height: 200px;
+  object-fit: cover;
+}

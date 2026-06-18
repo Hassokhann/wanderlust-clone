@@ -1,0 +1,23 @@
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
+
+const reviewSchema = new Schema({
+  username: String, // now automatically set in route
+  comment: String,
+  rating: {
+    type: Number,
+    min: 1,
+    max: 5,
+    required: true
+  },
+  createdAt: { // fixed typo from createAt
+    type: Date,
+    default: Date.now,
+  },
+  author: {
+  type: Schema.Types.ObjectId,
+  ref: "User"
+}
+});
+
+module.exports = mongoose.model("Review", reviewSchema);

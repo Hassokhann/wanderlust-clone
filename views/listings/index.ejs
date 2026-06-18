@@ -1,0 +1,146 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<style>
+.filter-wrapper{
+  overflow-x: auto;
+  cursor: grab;
+}
+
+#filters{
+  display: flex;
+  gap: 25px;
+  padding: 20px;
+  width: max-content;
+}
+
+.filter{
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #f8f8f8;
+  min-width: 90px;
+  transition: 0.3s;
+}
+
+.filter i{
+  font-size: 22px;
+  color: #ff385c;
+}
+
+.filter p{
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filter:hover{
+  background:#ff385c;
+  color:white;
+}
+
+.filter:hover i{
+  color:white;
+}
+
+.filter-wrapper::-webkit-scrollbar{
+  display: none;
+}
+</style>
+
+<div class="filter-wrapper" id="slider">
+  <div id="filters">
+
+    <div class="filter"><i class="fa-solid fa-fire"></i><p>Trending</p></div>
+    <div class="filter"><i class="fa-solid fa-mountain"></i><p>Mountains</p></div>
+    <div class="filter"><i class="fa-solid fa-water"></i><p>Lake</p></div>
+    <div class="filter"><i class="fa-solid fa-tree"></i><p>Nature</p></div>
+    <div class="filter"><i class="fa-solid fa-city"></i><p>City</p></div>
+    <div class="filter"><i class="fa-solid fa-umbrella-beach"></i><p>Beach</p></div>
+    <div class="filter"><i class="fa-solid fa-campground"></i><p>Camping</p></div>
+    <div class="filter"><i class="fa-solid fa-snowflake"></i><p>Arctic</p></div>
+    <div class="filter"><i class="fa-solid fa-house"></i><p>Homes</p></div>
+    <div class="filter"><i class="fa-solid fa-ship"></i><p>Boats</p></div>
+    <div class="filter"><i class="fa-solid fa-tree-city"></i><p>Forest</p></div>
+    <div class="filter"><i class="fa-solid fa-tree"></i><p>Forest</p></div>
+    <div class="filter"><i class="fa-solid fa-water"></i><p>Rivers</p></div>
+    <div class="filter"><i class="fa-solid fa-mountain-city"></i><p>Hill Towns</p></div>
+    <div class="filter"><i class="fa-solid fa-igloo"></i><p>Igloos</p></div>
+    <div class="filter"><i class="fa-solid fa-bridge"></i><p>Bridges</p></div>
+    <div class="filter"><i class="fa-solid fa-tower-observation"></i><p>Towers</p></div>
+    <div class="filter"><i class="fa-solid fa-campground"></i><p>Camping</p></div>
+
+  </div>
+</div>
+
+<script>
+const slider = document.getElementById("slider");
+
+let isDown = false;
+let startX;
+let scrollLeft;
+
+slider.addEventListener("mousedown", (e)=>{
+  isDown = true;
+  slider.style.cursor = "grabbing";
+  startX = e.pageX - slider.offsetLeft;
+  scrollLeft = slider.scrollLeft;
+});
+
+slider.addEventListener("mouseleave", ()=>{
+  isDown = false;
+  slider.style.cursor = "grab";
+});
+
+slider.addEventListener("mouseup", ()=>{
+  isDown = false;
+  slider.style.cursor = "grab";
+});
+
+slider.addEventListener("mousemove", (e)=>{
+  if(!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - slider.offsetLeft;
+  const walk = (x - startX) * 2;
+  slider.scrollLeft = scrollLeft - walk;
+});
+</script>
+<div class="container mt-4">
+
+  <!-- <h3 class="mb-4 text-center fw-bold">All Listings</h3> -->
+
+
+  <div class="row g-4">
+
+    <% for(let listing of allListings) { %>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+
+        <!-- Make entire card clickable -->
+        <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+
+          <div class="card listing-card h-100 shadow-sm border-0">
+
+            <img src="<%= listing.image.url %>" 
+                 class="card-img-top listing-img" 
+                 alt="<%= listing.title %>">
+
+            <div class="card-body">
+              <h6 class="card-title fw-semibold mb-1">
+                <%= listing.title %>
+              </h6>
+
+              <p class="text-muted mb-0">
+                &#8377; <%= listing.price.toLocaleString("en-IN") %>
+              </p>
+
+              <p class="text-secondary mt-1">
+                <i class="fa-solid fa-location-dot"></i> <%= listing.location %>, <%= listing.country %>
+              </p>
+            </div>
+
+          </div>
+        </a>
+
+      </div>
+    <% } %>
+
+  </div>
+</div>
